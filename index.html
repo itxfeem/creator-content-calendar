@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Content Calendar — 30 days of posts, planned in a minute</title>
+<meta name="description" content="Free offline 30-day content calendar generator for developers, clinics, English teachers and freelancers. Hooks and captions in English and Roman Urdu, repurposing planner, streak tracker, CSV/JSON export.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236d28d9'/%3E%3Crect x='18' y='24' width='64' height='58' rx='8' fill='white'/%3E%3Crect x='18' y='24' width='64' height='16' rx='8' fill='%23f59e0b'/%3E%3Ccircle cx='34' cy='56' r='6' fill='%236d28d9'/%3E%3Ccircle cx='52' cy='56' r='6' fill='%2310b981'/%3E%3Ccircle cx='68' cy='70' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Creator Content Calendar home"><span class="logo" aria-hidden="true">▦</span> Creator Content Calendar</a>
+    <nav aria-label="Sections">
+      <a href="#planner">Planner</a><a href="#generator">Hook generator</a><a href="#ideas">Idea bank</a><a href="#repurpose">Repurpose</a><a href="#streak">Streak</a>
+    </nav>
+    <button id="themeToggle" type="button" aria-pressed="false">🌙 Dark</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Free · Offline · No sign-up · English + Roman Urdu</p>
+    <h1>30 days of content,<br>planned in about a minute.</h1>
+    <p class="lede">Pick your niche, goal and platform. Get a dated 30-day calendar with a hook, caption, hashtags and a Pakistan-time posting slot for every post — then track your streak and repurpose each idea into five formats.</p>
+    <div class="hero-actions">
+      <button id="heroSample" type="button" class="primary">▶ Load the sample plan</button>
+      <a class="button ghost" href="#planner">Build my calendar ↓</a>
+    </div>
+    <ul class="stats" aria-label="What is inside">
+      <li><strong>4</strong> niches</li><li><strong>5</strong> platforms</li><li><strong>24</strong> ready ideas</li><li><strong>2</strong> languages</li><li><strong>0</strong> accounts needed</li>
+    </ul>
+  </section>
+
+  <section id="planner" class="card" aria-labelledby="plannerTitle">
+    <h2 id="plannerTitle">1 · Plan your 30 days</h2>
+    <form id="planForm" novalidate>
+      <div class="grid form-grid">
+        <label>Niche
+          <select id="niche" required>
+            <option value="developer">Developer / AI Builder</option>
+            <option value="clinic">Clinic / Healthcare</option>
+            <option value="english-teacher" selected>English Teacher / Speaking Society</option>
+            <option value="freelancer">Freelancer / Services</option>
+          </select>
+        </label>
+        <label>Goal
+          <select id="goal" required>
+            <option value="grow">Grow reach &amp; followers</option>
+            <option value="leads">Get leads &amp; inquiries</option>
+            <option value="community" selected>Build community &amp; comments</option>
+            <option value="authority">Build authority &amp; trust</option>
+          </select>
+        </label>
+        <label>Platform
+          <select id="platform" required>
+            <option value="linkedin">LinkedIn</option>
+            <option value="instagram" selected>Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="youtube-shorts">YouTube Shorts</option>
+            <option value="x">X (Twitter)</option>
+          </select>
+        </label>
+        <label>Language
+          <select id="language" required>
+            <option value="en">English</option>
+            <option value="roman-urdu">Roman Urdu</option>
+            <option value="mixed" selected>Mixed (EN hook + Roman Urdu caption)</option>
+          </select>
+        </label>
+        <label>Start date
+          <input id="startDate" type="date" required>
+        </label>
+        <label>Cadence
+          <select id="cadence">
+            <option value="daily" selected>Every day (30 posts)</option>
+            <option value="weekdays">Weekdays only (Mon–Fri)</option>
+            <option value="alternate">Every other day</option>
+            <option value="three-weekly">3× a week (Mon / Wed / Fri)</option>
+          </select>
+        </label>
+        <label class="wide">Focus topic <span class="hint">(optional, woven into every 5th post)</span>
+          <input id="focus" type="text" maxlength="80" placeholder="e.g. speaking confidence for shy students">
+        </label>
+      </div>
+      <p id="formError" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="primary">Generate my 30-day calendar</button>
+        <button type="button" id="sampleBtn">Load sample plan</button>
+        <button type="button" id="clearBtn" class="danger-ghost">Clear saved plan</button>
+      </div>
+    </form>
+    <p id="planSummary" class="summary" aria-live="polite"></p>
+    <div class="actions export-actions" aria-label="Export">
+      <button type="button" id="exportCsv">⬇ Export CSV</button>
+      <button type="button" id="exportJson">⬇ Export JSON</button>
+      <button type="button" id="printBtn">🖨 Print / save PDF</button>
+      <label class="button file-label">⬆ Import JSON<input id="importJson" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <p id="exportStatus" class="hint" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="calendarTitle" class="calendar-section">
+    <div class="section-head">
+      <h2 id="calendarTitle">Your calendar</h2>
+      <label class="inline">Show
+        <select id="calendarFilter">
+          <option value="all">All posts</option><option value="planned">Not posted yet</option><option value="posted">Posted</option>
+        </select>
+      </label>
+    </div>
+    <div id="calendar" class="calendar" aria-live="polite"></div>
+    <p id="calendarEmpty" class="empty">No plan yet — generate one above, or load the sample plan to see how it looks.</p>
+  </section>
+
+  <section id="generator" class="card" aria-labelledby="genTitle">
+    <h2 id="genTitle">2 · Hook, caption &amp; hashtag generator</h2>
+    <p class="hint">One topic in — a scroll-stopping hook, a ready caption and platform-sized hashtags out. Templates, not AI: edit them into your own voice before posting.</p>
+    <form id="genForm" novalidate>
+      <div class="grid form-grid">
+        <label class="wide">Topic
+          <input id="genTopic" type="text" maxlength="200" placeholder="e.g. how shy students start speaking English" required>
+        </label>
+        <label>Language
+          <select id="genLanguage"><option value="en">English</option><option value="roman-urdu">Roman Urdu</option><option value="mixed" selected>Mixed</option></select>
+        </label>
+        <label>Style (goal)
+          <select id="genGoal"><option value="grow">Grow</option><option value="leads">Leads</option><option value="community" selected>Community</option><option value="authority">Authority</option></select>
+        </label>
+      </div>
+      <p id="genError" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="primary">Generate hook &amp; caption</button>
+      <button type="button" id="genShuffle">↻ Another version</button></div>
+    </form>
+    <div id="genOutput" hidden>
+      <h3>Hook</h3><p id="genHook" class="output"></p>
+      <h3>Caption</h3><pre id="genCaption" class="output"></pre>
+      <div class="actions"><button type="button" id="copyCaption">Copy caption</button><span id="copyStatus" class="hint" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <section id="ideas" class="card" aria-labelledby="ideasTitle">
+    <h2 id="ideasTitle">3 · Idea bank</h2>
+    <div class="grid form-grid">
+      <label>Search ideas<input id="ideaSearch" type="search" placeholder="e.g. speaking, pricing, myth…"></label>
+      <label>Niche
+        <select id="ideaNiche"><option value="all">All niches</option><option value="developer">Developer</option><option value="clinic">Clinic</option><option value="english-teacher">English teacher</option><option value="freelancer">Freelancer</option></select>
+      </label>
+      <label>Platform
+        <select id="ideaPlatform"><option value="all">All platforms</option><option value="linkedin">LinkedIn</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube-shorts">YouTube Shorts</option><option value="x">X</option></select>
+      </label>
+    </div>
+    <p id="ideaCount" class="hint" aria-live="polite"></p>
+    <div id="ideaGrid" class="idea-grid"></div>
+  </section>
+
+  <section id="repurpose" class="card" aria-labelledby="repurposeTitle">
+    <h2 id="repurposeTitle">4 · Repurposing planner — 1 idea → 5 formats</h2>
+    <form id="repurposeForm" novalidate>
+      <label>Your idea
+        <input id="repurposeIdea" type="text" maxlength="200" placeholder="e.g. how I helped a shy student speak in week one" required>
+      </label>
+      <p id="repurposeError" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="primary">Turn it into 5 posts</button></div>
+    </form>
+    <div id="repurposeOutput" class="repurpose-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="streak" class="card" aria-labelledby="streakTitle">
+    <h2 id="streakTitle">5 · Posting streak</h2>
+    <p class="hint">Tick “Posted” on a calendar card (or the button below) and your streak updates. Saved only in this browser.</p>
+    <div class="streak-stats">
+      <div><strong id="streakCurrent">0</strong><span>day streak</span></div>
+      <div><strong id="streakLongest">0</strong><span>longest</span></div>
+      <div><strong id="streakWeek">0</strong><span>last 7 days</span></div>
+      <div><strong id="streakTotal">0</strong><span>total posted</span></div>
+    </div>
+    <div id="streakDots" class="dots" aria-label="Last 14 days"></div>
+    <div class="actions"><button type="button" id="markToday" class="primary">Mark today as posted</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="timesTitle">
+    <h2 id="timesTitle">Best times to post (PKT)</h2>
+    <p class="hint">Starting points for a Pakistan audience — your own analytics after 2–3 weeks beat any generic chart.</p>
+    <div class="table-wrap"><table id="timesTable">
+      <thead><tr><th scope="col">Platform</th><th scope="col">Format</th><th scope="col">Best times (PKT)</th><th scope="col">Best days</th><th scope="col">Tip</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="card honest" aria-labelledby="honestTitle">
+    <h2 id="honestTitle">Honest notes</h2>
+    <ul>
+      <li>Hooks and captions are <strong>templates</strong> generated locally — no AI service, no account, nothing leaves your browser. Always edit into your own voice and check facts before posting.</li>
+      <li>Clinic captions include an educational disclaimer; they are not medical advice.</li>
+      <li>Best-time suggestions are general starting points for PKT, not a guarantee of reach.</li>
+      <li>Your plan and streak live in <code>localStorage</code> on this device only. Export JSON to move them.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by <strong>Faheem</strong> — developer, English-speaking-society organiser and freelancer in Lahore. MIT licensed; fork it, remix the templates for your niche, and ship your 30 days.</p>
+</footer>
+
+<script src="src/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

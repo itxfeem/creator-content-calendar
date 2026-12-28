@@ -1,0 +1,23 @@
+{
+  "author": "Faheem",
+  "description": "Offline 30-day content calendar generator for developers, clinics, English teachers and freelancers \u2014 hooks/captions in English and Roman Urdu, repurposing planner, streak tracker, CSV/JSON export.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "content-calendar",
+    "creator",
+    "social-media",
+    "roman-urdu",
+    "vanilla-js",
+    "offline"
+  ],
+  "license": "MIT",
+  "name": "creator-content-calendar",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 4173",
+    "test": "node --test tests/core.test.js"
+  },
+  "version": "1.0.0"
+}
